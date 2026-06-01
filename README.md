@@ -1,101 +1,64 @@
-# Document Restoration for OCR
-
-
+# Image Preprocessing for OCR Enhancement on Noisy Scanned Documents
 
 ## Overview
 
-
-
-This project presents a document image preprocessing pipeline designed to improve Optical Character Recognition (OCR) performance on scanned documents. The pipeline enhances image quality through a sequence of preprocessing techniques before text extraction.
-
-
+This project presents an image preprocessing pipeline designed to improve Optical Character Recognition (OCR) performance on noisy scanned documents. The proposed pipeline enhances document readability and improves text extraction accuracy by applying several image enhancement techniques before OCR processing.
 
 ## Objectives
 
-
-
-- Improve OCR confidence scores.
-
+- Improve the readability of noisy scanned documents.
+- Enhance OCR confidence scores.
 - Increase the number of detected words.
-
-- Enhance document readability.
-
-- Evaluate image quality after preprocessing.
-
-
+- Evaluate the impact of preprocessing on image quality.
+- Compare OCR performance before and after preprocessing.
 
 ## Dataset
 
+The project was evaluated using noisy scanned document images containing various document types.
 
+## Preprocessing Pipeline
 
-The project was tested on scanned document datasets containing noisy and low-quality document images.
+The preprocessing pipeline consists of the following steps:
 
+### 1. Grayscale Conversion
 
+Convert RGB images to grayscale to reduce computational complexity while preserving textual information.
 
-## Methodology
+### 2. Image Resizing
 
+Increase image resolution using bicubic interpolation to improve the visibility of small characters.
 
+### 3. Contrast Enhancement
 
-The preprocessing pipeline consists of:
+Apply Contrast Limited Adaptive Histogram Equalization (CLAHE) to improve local contrast and make faded text more visible.
 
+### 4. Noise Reduction
 
+Apply median filtering to remove noise while preserving text edges.
 
-1. Grayscale Conversion
+## OCR Evaluation
 
-2. Image Resizing using Bicubic Interpolation
+OCR performance is evaluated before and after preprocessing using Tesseract OCR.
 
-3. Contrast Enhancement using CLAHE
-
-4. Noise Reduction using Median Filtering
-
-
-
-## Evaluation Metrics
-
-
-
-The performance of the pipeline is evaluated using:
-
-
+### Evaluation Metrics
 
 - OCR Confidence Score
-
 - Detected Word Count
-
-- PSNR (Peak Signal-to-Noise Ratio)
-
-- SSIM (Structural Similarity Index)
-
 - Processing Time
 
+## Image Quality Evaluation
 
+Image quality is evaluated using the following metrics:
 
-## Technologies Used
+### PSNR
 
+Peak Signal-to-Noise Ratio (PSNR) measures the similarity between the original and processed image.
 
+### SSIM
 
-- Python
-
-- OpenCV
-
-- NumPy
-
-- Pandas
-
-- Tesseract OCR
-
-- Matplotlib
-
-
-
-
-
-
-
+Structural Similarity Index (SSIM) evaluates how well the processed image preserves the original document structure.
 
 
 ## Results
 
-
-
-The preprocessing pipeline improves text visibility and OCR performance while maintaining document structure and processing efficiency.
+The preprocessing pipeline improves document readability and OCR performance by enhancing text visibility and reducing image noise. Performance is assessed using OCR confidence, detected word count, PSNR, SSIM, and processing time.
